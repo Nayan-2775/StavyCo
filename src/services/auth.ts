@@ -1,5 +1,5 @@
+"use client";
 import {
-  getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signOut,
@@ -24,8 +24,8 @@ export const loginWithEmail = async (email: string, password: string): Promise<U
 
 export const loginWithGoogle = async (): Promise<User> => {
     const provider = new GoogleAuthProvider();
-    const userCredential = await signInWithPopup(auth, provider);
-    return userCredential.user;
+    const result = await signInWithPopup(auth, provider);
+    return result.user;
 };
 
 export const logout = (): Promise<void> => {

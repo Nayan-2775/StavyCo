@@ -54,7 +54,7 @@ export default function ProfilePage() {
                     </Avatar>
                     <div>
                         <CardTitle className="text-3xl">{user.displayName}</CardTitle>
-                        <CardDescription>Joined on {new Date(user.metadata.creationTime!).toLocaleDateString()}</CardDescription>
+                        <CardDescription>Joined on {user.metadata.creationTime ? new Date(user.metadata.creationTime).toLocaleDateString() : 'N/A'}</CardDescription>
                         <Button variant="outline" size="sm" className="mt-2">Change Photo</Button>
                     </div>
                 </div>
