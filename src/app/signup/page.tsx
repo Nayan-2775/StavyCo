@@ -26,11 +26,15 @@ import { Mountain, Loader2 } from "lucide-react";
 import { createAccount, loginWithGoogle } from "@/services/auth";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
   email: z.string().email("Invalid email address."),
   password: z.string().min(8, "Password must be at least 8 characters."),
+  role: z.enum(["guest", "host"], {
+    required_error: "You need to select a role.",
+  }),
 });
 
 export default function SignupPage() {
@@ -44,13 +48,16 @@ export default function SignupPage() {
       name: "",
       email: "",
       password: "",
+      role: "guest",
     },
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
     try {
-      await createAccount(values.name, values.email, values.password);
+      // Append role to name for simulation purposes
+      const displayName = values.role === 'host' ? `${values.name} (Host)` : values.name;
+      await createAccount(displayName, values.email, values.password, values.role);
       toast({
         title: "Account Created",
         description: "Welcome to StavyCo! Please log in to continue.",
@@ -145,10 +152,54 @@ export default function SignupPage() {
                     </FormItem>
                   )}
                 />
+                <FormField
+                  control={form.control}
+                  name="role"
+                  render={({ field }) => (
+                    <FormItem className="space-y-3">
+                      <FormLabel>Sign up as a...</FormLabel>
+                      <FormControl>
+                        <RadioGroup
+                          onValueChange={field.onChange}
+                          defaultValue={field.value}
+                          className="flex space-x-4"
+                        >
+                          <FormItem className="flex items-center space-x-2 space-y-0">
+                            <FormControl>
+                              <RadioGroupItem value="guest" />
+                            </FormControl>
+                            <FormLabel className="font-normal">
+                              Guest
+                            </FormLabel>
+                          </FormItem>
+                          <FormItem className="flex items-center space-x-2 space-y-0">
+                            <FormControl>
+                              <RadioGroupItem value="host" />
+                            </FormControl>
+                            <FormLabel className="font-normal">
+                              Host
+                            </FormLabel>
+                          </FormItem>
+                        </RadioGroup>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
                 <Button type="submit" className="w-full" disabled={isLoading}>
                   {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                   Create Account
                 </Button>
+                <div className="relative">
+                  <div className="absolute inset-0 flex items-center">
+                    <span className="w-full border-t" />
+                  </div>
+                  <div className="relative flex justify-center text-xs uppercase">
+                    <span className="bg-background px-2 text-muted-foreground">
+                      Or continue with
+                    </span>
+                  </div>
+                </div>
                 <Button variant="outline" className="w-full" onClick={handleGoogleLogin} disabled={isLoading}>
                   {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                   Sign Up with Google

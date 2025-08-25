@@ -10,10 +10,14 @@ import {
   type User,
 } from "firebase/auth";
 import { auth } from "@/lib/firebase";
+import type { UserRole } from "@/hooks/use-auth";
 
-export const createAccount = async (name: string, email: string, password: string): Promise<User> => {
+export const createAccount = async (name: string, email: string, password: string, role: UserRole): Promise<User> => {
   const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-  await updateProfile(userCredential.user, { displayName: name });
+  // In a real app, you would store the role in a database like Firestore.
+  // For this prototype, we're embedding it in the display name for simulation.
+  const displayName = role === 'host' ? `${name} (Host)` : name;
+  await updateProfile(userCredential.user, { displayName: displayName });
   return userCredential.user;
 };
 

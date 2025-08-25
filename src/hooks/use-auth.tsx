@@ -34,13 +34,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const unsubscribe = onAuthUserChanged((user) => {
       setUser(user);
       // In a real app, you'd fetch the user's role from your database (e.g., Firestore)
-      // For this prototype, we'll simulate it.
+      // For this prototype, we'll simulate it based on display name or email.
       if (user) {
-        // Let's pretend some users are hosts or admins for demonstration
-        if (user.email?.includes("host")) {
-          setRole("host");
-        } else if (user.email?.includes("admin")) {
+        if (user.email?.includes("admin")) {
           setRole("admin");
+        } else if (user.displayName?.includes("Host")) {
+          setRole("host");
         } else {
           setRole("guest");
         }
