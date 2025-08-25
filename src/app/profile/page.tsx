@@ -1,3 +1,5 @@
+"use client";
+
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -6,8 +8,30 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
+import { useAuth } from "@/hooks/use-auth";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { logout } from "@/services/auth";
 
 export default function ProfilePage() {
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push("/login");
+    }
+  }, [user, loading, router]);
+
+  const handleLogout = async () => {
+    await logout();
+    router.push("/");
+  };
+
+  if (loading || !user) {
+    return null; // Or a loading spinner
+  }
+
   return (
     <div className="flex min-h-dvh flex-col">
       <Header />
@@ -25,12 +49,12 @@ export default function ProfilePage() {
             <CardHeader>
                 <div className="flex items-center gap-6">
                     <Avatar className="h-24 w-24">
-                        <AvatarImage src="https://placehold.co/100x100.png" data-ai-hint="person avatar" />
-                        <AvatarFallback>JD</AvatarFallback>
+                        <AvatarImage src={user.photoURL ?? "https://placehold.co/100x100.png"} data-ai-hint="person avatar" />
+                        <AvatarFallback>{user.displayName?.substring(0, 2).toUpperCase() ?? 'U'}</AvatarFallback>
                     </Avatar>
                     <div>
-                        <CardTitle className="text-3xl">John Doe</CardTitle>
-                        <CardDescription>Joined on January 2023</CardDescription>
+                        <CardTitle className="text-3xl">{user.displayName}</CardTitle>
+                        <CardDescription>Joined on {new Date(user.metadata.creationTime!).toLocaleDateString()}</CardDescription>
                         <Button variant="outline" size="sm" className="mt-2">Change Photo</Button>
                     </div>
                 </div>
@@ -40,15 +64,15 @@ export default function ProfilePage() {
               <form className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 <div className="space-y-2">
                     <Label htmlFor="name">Full Name</Label>
-                    <Input id="name" defaultValue="John Doe" />
+                    <Input id="name" defaultValue={user.displayName ?? ""} />
                 </div>
                  <div className="space-y-2">
                     <Label htmlFor="email">Email Address</Label>
-                    <Input id="email" type="email" defaultValue="john.doe@example.com" />
+                    <Input id="email" type="email" defaultValue={user.email ?? ""} disabled />
                 </div>
                  <div className="space-y-2">
                     <Label htmlFor="phone">Phone Number</Label>
-                    <Input id="phone" type="tel" defaultValue="+1 123 456 7890" />
+                    <Input id="phone" type="tel" defaultValue={user.phoneNumber ?? ""} />
                 </div>
                  <div className="space-y-2">
                     <Label htmlFor="address">Address</Label>
@@ -65,7 +89,7 @@ export default function ProfilePage() {
                     <div className="mt-4 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
                         <p className="text-sm text-muted-foreground">Log out of your account or delete it permanently.</p>
                         <div className="flex gap-2">
-                             <Button variant="outline">Log Out</Button>
+                             <Button variant="outline" onClick={handleLogout}>Log Out</Button>
                              <Button variant="destructive">Delete Account</Button>
                         </div>
                     </div>
