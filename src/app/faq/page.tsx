@@ -51,7 +51,7 @@ export default function FaqPage() {
               Frequently Asked Questions
             </h1>
             <p className="mt-6 text-lg leading-8 text-muted-foreground">
-              Find answers to common questions about booking and staying with StaySavvy.
+              Find answers to common questions about booking and staying with StavyCo.
             </p>
           </div>
           <div className="mt-12">

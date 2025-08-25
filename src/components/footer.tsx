@@ -9,7 +9,7 @@ export function Footer() {
           <div className="flex flex-col items-start">
             <Link href="/" className="flex items-center gap-2 font-bold mb-4" prefetch={false}>
               <Mountain className="h-6 w-6 text-primary" />
-              <span className="text-xl font-headline">StaySavvy</span>
+              <span className="text-xl font-headline">StavyCo</span>
             </Link>
             <p className="text-sm text-muted-foreground">Your perfect stay, just a click away.</p>
           </div>
@@ -40,7 +40,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 border-t pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} StaySavvy. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} StavyCo. All rights reserved.</p>
         </div>
       </div>
     </footer>

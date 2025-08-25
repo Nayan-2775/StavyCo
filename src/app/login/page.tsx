@@ -91,7 +91,7 @@ export default function LoginPage() {
         <div className="text-center mb-6">
           <Link href="/" className="inline-flex items-center gap-2 font-bold" prefetch={false}>
             <Mountain className="h-8 w-8 text-primary" />
-            <span className="text-3xl font-headline">StaySavvy</span>
+            <span className="text-3xl font-headline">StavyCo</span>
           </Link>
         </div>
         <Card>

@@ -70,7 +70,7 @@ export default function ContactPage() {
                   <Mail className="h-8 w-8 text-primary" />
                   <div>
                     <CardTitle>Email Us</CardTitle>
-                    <CardDescription>support@staysavvy.com</CardDescription>
+                    <CardDescription>support@stavyco.com</CardDescription>
                   </div>
                 </CardHeader>
               </Card>

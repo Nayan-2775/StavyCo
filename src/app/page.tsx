@@ -29,7 +29,7 @@ export default function Home() {
               Find Your Perfect Stay
             </h1>
             <p className="mb-8 max-w-2xl text-lg md:text-xl">
-              Book your next getaway with StaySavvy. Unforgettable experiences await.
+              Book your next getaway with StavyCo. Unforgettable experiences await.
             </p>
             <Card className="w-full max-w-4xl bg-white/20 p-4 backdrop-blur-sm">
               <CardContent className="p-0">

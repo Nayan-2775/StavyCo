@@ -53,7 +53,7 @@ export default function SignupPage() {
       await createAccount(values.name, values.email, values.password);
       toast({
         title: "Account Created",
-        description: "Welcome to StaySavvy! Please log in to continue.",
+        description: "Welcome to StavyCo! Please log in to continue.",
       });
       router.push("/login");
     } catch (error: any) {
@@ -73,7 +73,7 @@ export default function SignupPage() {
       await loginWithGoogle();
       toast({
         title: "Account Created",
-        description: "Welcome to StaySavvy!",
+        description: "Welcome to StavyCo!",
       });
       router.push("/profile");
     } catch (error: any) {
@@ -93,7 +93,7 @@ export default function SignupPage() {
         <div className="text-center mb-6">
           <Link href="/" className="inline-flex items-center gap-2 font-bold" prefetch={false}>
             <Mountain className="h-8 w-8 text-primary" />
-            <span className="text-3xl font-headline">StaySavvy</span>
+            <span className="text-3xl font-headline">StavyCo</span>
           </Link>
         </div>
         <Card>

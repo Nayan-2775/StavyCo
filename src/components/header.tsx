@@ -33,7 +33,7 @@ export function Header() {
       <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 font-bold" prefetch={false}>
           <Mountain className="h-6 w-6 text-primary" />
-          <span className="text-xl font-headline">StaySavvy</span>
+          <span className="text-xl font-headline">StavyCo</span>
         </Link>
         <nav className="hidden items-center gap-6 md:flex">
           {navLinks.map((link) => (
@@ -99,7 +99,7 @@ export function Header() {
           <SheetContent side="left">
             <Link href="/" className="mr-6 flex items-center gap-2" prefetch={false}>
               <Mountain className="h-6 w-6 text-primary" />
-              <span className="text-xl font-headline">StaySavvy</span>
+              <span className="text-xl font-headline">StavyCo</span>
             </Link>
             <div className="mt-6 grid gap-2 py-6">
               {navLinks.map((link) => (
