@@ -12,7 +12,8 @@ const firebaseConfig = {
   messagingSenderId: "734240275171",
 };
 
-// Initialize Firebase
+// Initialize Firebase for SSR and SSG
+// On the client side, this will prevent re-initialization on every render.
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 const auth = getAuth(app);
 
