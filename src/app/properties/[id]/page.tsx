@@ -7,9 +7,21 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
-import { Calendar, Users, Star, MapPin } from "lucide-react";
+import { Calendar, Users, Star, MapPin, Wifi, Utensils, Tv, Waves, ParkingSquare, Snowflake, PawPrint, Dumbbell } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+
+const iconMap: { [key: string]: React.ElementType } = {
+  Wifi,
+  Utensils,
+  Tv,
+  Waves,
+  ParkingSquare,
+  Snowflake,
+  PawPrint,
+  Dumbbell
+};
+
 
 export default function PropertyDetailPage({ params }: { params: { id: string } }) {
   const property = getPropertyById(params.id);
@@ -77,12 +89,15 @@ export default function PropertyDetailPage({ params }: { params: { id: string } 
               <div className="py-8">
                 <h2 className="text-2xl font-semibold mb-4">What this place offers</h2>
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-                  {property.amenities.map((amenity) => (
-                    <div key={amenity.name} className="flex items-center gap-3">
-                      <amenity.icon className="h-5 w-5 text-primary" />
-                      <span>{amenity.name}</span>
-                    </div>
-                  ))}
+                  {property.amenities.map((amenity) => {
+                    const Icon = typeof amenity.icon === 'string' ? iconMap[amenity.icon] : amenity.icon;
+                    return Icon ? (
+                      <div key={amenity.name} className="flex items-center gap-3">
+                        <Icon className="h-5 w-5 text-primary" />
+                        <span>{amenity.name}</span>
+                      </div>
+                    ) : null
+                  })}
                 </div>
               </div>
 

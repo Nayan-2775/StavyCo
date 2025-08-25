@@ -11,7 +11,7 @@ export interface Review {
 
 export interface Amenity {
   name: string;
-  icon: React.ElementType;
+  icon: React.ElementType | string;
 }
 
 export interface Property {
@@ -26,4 +26,10 @@ export interface Property {
   amenities: Amenity[];
   reviews: Review[];
   type: 'House' | 'Apartment' | 'Villa' | 'Hotel';
+}
+
+export interface AmenityData {
+    id: string;
+    name: string;
+    icon: React.ElementType;
 }

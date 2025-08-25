@@ -1,4 +1,4 @@
-import type { Property } from '@/lib/types';
+import type { Property, AmenityData } from '@/lib/types';
 import { Wifi, Utensils, Tv, Waves, ParkingSquare, Snowflake, PawPrint, Dumbbell } from 'lucide-react';
 
 const allProperties: Property[] = [
@@ -12,12 +12,12 @@ const allProperties: Property[] = [
     description: 'Stunning villa with direct beach access and panoramic ocean views.',
     longDescription: 'Experience luxury living in this modern beachfront villa in the heart of Malibu. With floor-to-ceiling windows, an open-plan living space, and a private path to the beach, this property is the perfect coastal retreat. Enjoy spectacular sunsets from the expansive deck or relax in the infinity pool overlooking the Pacific.',
     amenities: [
-      { name: 'WiFi', icon: Wifi },
-      { name: 'Kitchen', icon: Utensils },
-      { name: 'TV', icon: Tv },
-      { name: 'Pool', icon: Waves },
-      { name: 'Free Parking', icon: ParkingSquare },
-      { name: 'Air Conditioning', icon: Snowflake },
+      { name: 'WiFi', icon: 'Wifi' },
+      { name: 'Kitchen', icon: 'Utensils' },
+      { name: 'TV', icon: 'Tv' },
+      { name: 'Pool', icon: 'Waves' },
+      { name: 'Free Parking', icon: 'ParkingSquare' },
+      { name: 'Air Conditioning', icon: 'Snowflake' },
     ],
     reviews: [
       { id: 'r1', author: 'Alice', avatar: 'https://placehold.co/40x40.png', rating: 5, comment: 'Absolutely breathtaking. The views are even better in person!', date: '2023-08-15' },
@@ -35,11 +35,11 @@ const allProperties: Property[] = [
     description: 'Charming and rustic cabin, perfect for a mountain getaway.',
     longDescription: 'Escape to this cozy mountain cabin nestled in the woods of Aspen. With a stone fireplace, warm wood interiors, and stunning mountain views, it\'s the ideal spot for relaxation and adventure. Close to hiking trails and ski resorts, this cabin offers a perfect blend of rustic charm and modern comfort.',
     amenities: [
-      { name: 'WiFi', icon: Wifi },
-      { name: 'Kitchen', icon: Utensils },
-      { name: 'TV', icon: Tv },
-      { name: 'Free Parking', icon: ParkingSquare },
-      { name: 'Pet Friendly', icon: PawPrint },
+      { name: 'WiFi', icon: 'Wifi' },
+      { name: 'Kitchen', icon: 'Utensils' },
+      { name: 'TV', icon: 'Tv' },
+      { name: 'Free Parking', icon: 'ParkingSquare' },
+      { name: 'Pet Friendly', icon: 'PawPrint' },
     ],
     reviews: [
       { id: 'r3', author: 'Charlie', avatar: 'https://placehold.co/40x40.png', rating: 5, comment: 'The perfect cabin experience. So peaceful and beautiful.', date: '2023-09-05' },
@@ -57,11 +57,11 @@ const allProperties: Property[] = [
     description: 'Stylish and spacious loft in the heart of a vibrant neighborhood.',
     longDescription: 'Immerse yourself in the energy of New York City with a stay in this chic SoHo loft. Featuring high ceilings, large windows, and an open-concept design, this apartment is a stylish urban oasis. You\'ll be steps away from world-class shopping, art galleries, and restaurants.',
     amenities: [
-      { name: 'WiFi', icon: Wifi },
-      { name: 'Kitchen', icon: Utensils },
-      { name: 'TV', icon: Tv },
-      { name: 'Air Conditioning', icon: Snowflake },
-      { name: 'Gym Access', icon: Dumbbell },
+      { name: 'WiFi', icon: 'Wifi' },
+      { name: 'Kitchen', icon: 'Utensils' },
+      { name: 'TV', icon: 'Tv' },
+      { name: 'Air Conditioning', icon: 'Snowflake' },
+      { name: 'Gym Access', icon: 'Dumbbell' },
     ],
     reviews: [
       { id: 'r5', author: 'Eve', avatar: 'https://placehold.co/40x40.png', rating: 4.6, comment: 'Incredible location and a beautiful apartment.', date: '2023-10-01' },
@@ -79,11 +79,11 @@ const allProperties: Property[] = [
     description: 'Peaceful house with private dock on the beautiful Lake Tahoe.',
     longDescription: 'Discover serenity at this secluded lakeside retreat. This charming house offers a private dock, expansive deck, and breathtaking views of Lake Tahoe. Whether you\'re swimming, kayaking, or simply relaxing by the water, this property provides an unforgettable escape from the everyday.',
     amenities: [
-      { name: 'WiFi', icon: Wifi },
-      { name: 'Kitchen', icon: Utensils },
-      { name: 'TV', icon: Tv },
-      { name: 'Free Parking', icon: ParkingSquare },
-      { name: 'Pet Friendly', icon: PawPrint },
+      { name: 'WiFi', icon: 'Wifi' },
+      { name: 'Kitchen', icon: 'Utensils' },
+      { name: 'TV', icon: 'Tv' },
+      { name: 'Free Parking', icon: 'ParkingSquare' },
+      { name: 'Pet Friendly', icon: 'PawPrint' },
     ],
     reviews: [
       { id: 'r7', author: 'Grace', avatar: 'https://placehold.co/40x40.png', rating: 5, comment: 'A hidden gem. The private dock was amazing.', date: '2023-07-30' },
@@ -101,12 +101,12 @@ const allProperties: Property[] = [
     description: 'Opulent penthouse with stunning city skyline views.',
     longDescription: 'Live the high life in this luxury penthouse suite in downtown Chicago. Offering panoramic views of the city skyline and Lake Michigan, this opulent apartment features designer furnishings, a gourmet kitchen, and access to five-star building amenities, including a rooftop pool and fitness center.',
     amenities: [
-      { name: 'WiFi', icon: Wifi },
-      { name: 'Kitchen', icon: Utensils },
-      { name: 'TV', icon: Tv },
-      { name: 'Pool', icon: Waves },
-      { name: 'Gym Access', icon: Dumbbell },
-      { name: 'Air Conditioning', icon: Snowflake },
+      { name: 'WiFi', icon: 'Wifi' },
+      { name: 'Kitchen', icon: 'Utensils' },
+      { name: 'TV', icon: 'Tv' },
+      { name: 'Pool', icon: 'Waves' },
+      { name: 'Gym Access', icon: 'Dumbbell' },
+      { name: 'Air Conditioning', icon: 'Snowflake' },
     ],
     reviews: [
       { id: 'r9', author: 'Ivan', avatar: 'https://placehold.co/40x40.png', rating: 5, comment: 'The view from this penthouse is unreal. Absolutely spectacular.', date: '2023-11-01' },
@@ -124,10 +124,10 @@ const allProperties: Property[] = [
     description: 'Charming townhouse in the heart of the historic district.',
     longDescription: 'Step back in time with a stay in this beautifully restored historic townhouse in Savannah. Located in the heart of the historic district, this property features classic architecture, elegant decor, and a private courtyard. Explore the city\'s charming squares, cobblestone streets, and rich history right from your doorstep.',
     amenities: [
-      { name: 'WiFi', icon: Wifi },
-      { name: 'Kitchen', icon: Utensils },
-      { name: 'TV', icon: Tv },
-      { name: 'Air Conditioning', icon: Snowflake },
+      { name: 'WiFi', icon: 'Wifi' },
+      { name: 'Kitchen', icon: 'Utensils' },
+      { name: 'TV', icon: 'Tv' },
+      { name: 'Air Conditioning', icon: 'Snowflake' },
     ],
     reviews: [
       { id: 'r11', author: 'Mallory', avatar: 'https://placehold.co/40x40.png', rating: 4.9, comment: 'Felt like we were living in a storybook. Beautifully decorated.', date: '2023-09-20' },
@@ -138,24 +138,50 @@ const allProperties: Property[] = [
 ];
 
 export function getProperties(): Property[] {
-  return allProperties;
+  return allProperties.map(p => ({...p, amenities: p.amenities.map(a => ({...a, icon: a.icon as string}))}));
 }
 
 export function getPropertyById(id: string): Property | undefined {
-  return allProperties.find((p) => p.id === id);
+  const property = allProperties.find((p) => p.id === id);
+  if (!property) return undefined;
+
+  const iconMap: Record<string, React.ElementType> = {
+    Wifi,
+    Utensils,
+    Tv,
+    Waves,
+    ParkingSquare,
+    Snowflake,
+    PawPrint,
+    Dumbbell,
+  };
+
+  return {
+    ...property,
+    amenities: property.amenities.map(a => ({...a, icon: iconMap[a.icon as string]}))
+  };
 }
 
 export function getFeaturedProperties(): Property[] {
-  return allProperties.slice(0, 3);
+  return allProperties.slice(0, 3).map(p => ({
+    ...p,
+    amenities: p.amenities.map(a => {
+        const iconName = a.icon as string;
+        const iconMap: Record<string, React.ElementType> = {
+            Wifi, Utensils, Tv, Waves, ParkingSquare, Snowflake, PawPrint, Dumbbell
+        };
+        return {...a, icon: iconMap[iconName]};
+    })
+  }));
 }
 
-export const allAmenities = [
-    { id: 'wifi', name: 'WiFi', icon: Wifi },
-    { id: 'kitchen', name: 'Kitchen', icon: Utensils },
-    { id: 'tv', name: 'TV', icon: Tv },
-    { id: 'pool', name: 'Pool', icon: Waves },
-    { id: 'parking', name: 'Free Parking', icon: ParkingSquare },
-    { id: 'ac', name: 'Air Conditioning', icon: Snowflake },
-    { id: 'pets', name: 'Pet Friendly', icon: PawPrint },
-    { id: 'gym', name: 'Gym', icon: Dumbbell }
+export const allAmenities: Omit<AmenityData, 'icon'>[] = [
+    { id: 'wifi', name: 'WiFi' },
+    { id: 'kitchen', name: 'Kitchen' },
+    { id: 'tv', name: 'TV' },
+    { id: 'pool', name: 'Pool' },
+    { id: 'parking', name: 'Free Parking' },
+    { id: 'ac', name: 'Air Conditioning' },
+    { id: 'pets', name: 'Pet Friendly' },
+    { id: 'gym', name: 'Gym' }
 ];

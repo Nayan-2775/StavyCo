@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import type { Property, Amenity } from "@/lib/types";
+import type { Property } from "@/lib/types";
 import { PropertyCard } from "@/components/property-card";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
@@ -10,9 +10,14 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
 
+interface AmenityInfo {
+    id: string;
+    name: string;
+}
+
 interface PropertiesClientProps {
   properties: Property[];
-  amenities: { id: string, name: string, icon: React.ElementType }[];
+  amenities: AmenityInfo[];
 }
 
 export function PropertiesClient({ properties, amenities }: PropertiesClientProps) {
